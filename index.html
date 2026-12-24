@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar-JO" dir="rtl">
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>هاك بوت برو | التنبؤ بالطائرة وركلات الجزاء - الأردن</title>
+  <title>RUWAN | AI Predictor Sri Lanka</title>
 
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 
@@ -16,9 +16,10 @@
 
     body {
       background: #0a0a0a;
-      font-family: 'Segoe UI', 'Tajawal', system-ui, -apple-system, sans-serif;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
     }
 
+    /* Neon text effect for titles */
     .neon-text {
       text-shadow: 0 0 5px #00ff88, 0 0 10px #00ff88, 0 0 20px #00ff88;
       animation: flicker 2s infinite;
@@ -30,6 +31,7 @@
       100% { opacity: 1; text-shadow: 0 0 5px #00ff88, 0 0 10px #00ff88; }
     }
 
+    /* Pulse animation on buttons */
     .pulse {
       animation: pulse-animation 1.2s infinite;
     }
@@ -40,6 +42,7 @@
       100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
     }
 
+    /* Loading console */
     .console-loading {
       font-family: 'Courier New', monospace;
       background: #000;
@@ -60,6 +63,7 @@
       display: none;
     }
 
+    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -73,6 +77,7 @@
       border-radius: 10px;
     }
 
+    /* Error card with neon border */
     .neon-border {
       border: 1px solid #00ff88;
       box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
@@ -90,6 +95,7 @@
       border: 1px solid #00ff88;
     }
 
+    /* ===== INPUT: visible text ===== */
     input {
       color: #ffffff !important;
       background-color: #0f172a !important;
@@ -121,6 +127,7 @@
       box-shadow: 0 0 20px #ff44cc;
     }
 
+    /* --- EXCLUSIVE CARD STYLES --- */
     .glow-card {
       background: rgba(10, 20, 30, 0.85);
       backdrop-filter: blur(12px);
@@ -134,6 +141,7 @@
       box-shadow: 0 0 40px rgba(255, 68, 204, 0.6), inset 0 0 20px rgba(255, 68, 204, 0.3);
     }
 
+    /* ===== WINNERS SECTION: CONTRAST & READABILITY ===== */
     .winners-premium {
       background: linear-gradient(135deg, #1e1a0f 0%, #0f0c07 100%);
       border: 2px solid #f5b81b;
@@ -147,7 +155,7 @@
       content: "🏆";
       position: absolute;
       top: -15px;
-      right: 20px;
+      left: 20px;
       font-size: 2rem;
       background: #0a0a0a;
       padding: 0 10px;
@@ -161,7 +169,7 @@
     }
     .winner-item {
       background: #000000dd;
-      border-right: 5px solid #f5b81b;
+      border-left: 5px solid #f5b81b;
       transition: 0.2s;
       box-shadow: 0 4px 12px rgba(0,0,0,0.5);
       border-radius: 1rem;
@@ -173,8 +181,8 @@
       gap: 0.5rem;
     }
     .winner-item:hover {
-      transform: translateX(-5px);
-      border-right-color: #ffdd55;
+      transform: translateX(5px);
+      border-left-color: #ffdd55;
       box-shadow: 0 0 18px rgba(245,184,27,0.6);
       background: #000000cc;
     }
@@ -283,6 +291,7 @@
       border-color: white !important;
     }
 
+    /* ===== GAME MODE CARDS ===== */
     .game-mode-card {
       background: radial-gradient(circle at 20% 30%, rgba(255, 50, 100, 0.2), rgba(0, 200, 255, 0.15));
       backdrop-filter: blur(8px);
@@ -335,75 +344,64 @@
       width: 70%;
       margin: 2rem auto;
     }
-
-    /* تنسيق خاص لبطاقة الفائزين */
-    .winner-name {
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.85rem;
-      background: rgba(255,255,255,0.08);
-      padding: 0.15rem 0.6rem;
-      border-radius: 20px;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
   </style>
 </head>
 <body>
 
-  <!-- شاشة التحميل -->
+  <!-- LOADING SCREEN -->
   <div id="loading" class="console-loading">
-    <div class="text-2xl mb-4">🤖 هاك بوت برو</div>
-    <div class="text-sm">جاري تهيئة خوارزميات التنبؤ...</div>
-    <div class="text-xs mt-2 opacity-70">تحميل خوادم الأردن 🇯🇴</div>
+    <div class="text-2xl mb-4">🤖 RUWAN AI PREDICTOR</div>
+    <div class="text-sm">Prediction algorithms initialize වෙමින් පවතී...</div>
+    <div class="text-xs mt-2 opacity-70">Sri Lanka servers connect වෙමින් පවතී 🇱🇰</div>
   </div>
 
-  <!-- المحتوى الرئيسي -->
+  <!-- MAIN CONTENT -->
   <div id="mainContent" class="hidden-screen">
 
-    <!-- رأس الصفحة -->
+    <!-- HEADER -->
     <header class="fixed top-0 w-full bg-black/90 backdrop-blur-md p-3 flex justify-between items-center border-b border-green-500 z-50">
       <h1 class="text-lg md:text-xl font-bold text-green-400 neon-text">
-        🤖 هاك بوت برو | الأردن
+        🤖 RUWAN PRO | SRI LANKA
       </h1>
       <div class="counter-badge rounded-full px-3 py-1 text-xs font-mono">
-        🔴 نشط: <span id="onlineCount">247</span> متصل
+        🔴 ACTIVE: <span id="onlineCount">247</span> ONLINE
       </div>
     </header>
 
     <main class="pt-20 pb-10 px-4 max-w-6xl mx-auto">
 
-      <!-- القسم الرئيسي -->
+      <!-- HERO SECTION -->
       <section class="text-center mb-12">
         <div class="inline-block bg-green-500/20 text-green-400 rounded-full px-4 py-1 text-sm mb-4 border border-green-500">
-          🔥 النسخة الرسمية للأردن | هاك بوت v3.0
+          🔥 OFFICIAL SRI LANKA 🇱🇰 | RUWAN AI v3.0
         </div>
         <h2 class="text-3xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-green-300 to-green-600 bg-clip-text text-transparent">
-          اربح باستخدام الذكاء الاصطناعي الذي يتنبأ<br>قبل الانهيار
+          Crash වෙන්න කලින්<br>AI එකෙන් හරියටම Predict කරන්න
         </h2>
         <p class="text-gray-400 max-w-xl mx-auto">
-          خوارزمية مدربة على <strong class="text-green-400">+50,000 جولة</strong> من الطائرة وركلات الجزاء والألغام.
-          دقة مثبتة: <span class="text-yellow-400 font-bold">97.8%</span>
+          Aviator, Mines සහ Penalty games <strong class="text-green-400">+50,000 කට වඩා</strong> analyse කරලා train කරපු algorithm එක.
+          තහවුරු කළ නිරවද්‍යතාවය: <span class="text-yellow-400 font-bold">97.8%</span>
         </p>
-        <div class="flex justify-center gap-2 mt-4 text-xs text-green-300 flex-wrap">
-          <span>✅ بدون حدود للسحب</span>
-          <span>✅ دعم 24/7</span>
-          <span>✅ تحديث يومي</span>
+        <div class="flex flex-wrap justify-center gap-3 mt-4 text-xs text-green-300">
+          <span>✅ FriMi &amp; Genie Support</span>
+          <span>✅ 24/7 Ruwan Support</span>
+          <span>✅ Daily Updated</span>
         </div>
       </section>
 
-      <!-- ====== قسم ربط الحساب ====== -->
+      <!-- ========== CONNECT ACCOUNT SECTION ========== -->
       <div class="max-w-md mx-auto mb-12">
         <div class="glow-card rounded-2xl p-6 md:p-8 shadow-2xl transition-all">
           <div class="text-center mb-6">
             <div class="text-5xl mb-2 animate-pulse">🔐✨</div>
-            <h3 class="text-2xl font-extrabold bg-gradient-to-r from-cyan-300 to-pink-400 bg-clip-text text-transparent">ربط حسابك في 1xBet</h3>
-            <p class="verify-text text-sm mt-2">🔍 نتحقق من معرفك ونفعّل الإشارات الحصرية</p>
+            <h3 class="text-2xl font-extrabold bg-gradient-to-r from-cyan-300 to-pink-400 bg-clip-text text-transparent">ඔයාගේ 1xBet Account එක Connect කරන්න</h3>
+            <p class="verify-text text-sm mt-2">🔍 192 න් පටන් ගන්න අලුත් ID එක දාලා VIP signals active කරගන්න</p>
           </div>
 
           <input
             id="userId"
             type="text"
-            placeholder="مثال: 1234567890"
+            placeholder="උදා: 1924567890"
             class="id-input w-full p-3 rounded-xl text-center border-2 border-cyan-400 focus:border-pink-500 outline-none transition text-base font-mono"
             style="color: white !important; background: #0f172a !important;"
           />
@@ -412,175 +410,166 @@
             id="connectButton"
             class="connect-main-button w-full mt-4 font-bold py-3 rounded-xl text-lg transition transform hover:scale-[1.02] shadow-xl"
           >
-            🚀 ربط وتفعيل البوت
+            🚀 CONNECT &amp; ACTIVATE BOT
           </button>
 
           <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6 text-center space-y-2">
-            <p>✅ المعرف: <span id="accountIdDisplay"></span> تم ربطه</p>
-            <p class="text-sm">🔓 خادم الأردن: <span class="text-cyan-300">نشط</span></p>
+            <p>✅ ID: <span id="accountIdDisplay"></span> සාර්ථකව connect වුණා</p>
+            <p class="text-sm">🔓 Sri Lanka Server: <span class="text-cyan-300">ACTIVE</span></p>
             <button
               id="getSignalButton"
               class="signal-button w-full font-bold py-3 rounded-xl text-lg transition transform hover:scale-[1.02] shadow-xl"
             >
-              🎯 الحصول على إشارة تنبؤية
+              🎯 GET PREDICTIVE SIGNAL
             </button>
           </div>
         </div>
       </div>
 
-      <!-- ====== صندوق الخطأ (الإيداع) ====== -->
+      <!-- ERROR BOX (DEPOSIT) -->
       <div id="errorBox" class="hidden mt-8">
         <div class="neon-border bg-gradient-to-br from-red-950/80 to-black rounded-2xl p-6 md:p-8 text-center max-w-md mx-auto">
           <div class="text-5xl mb-3">⚠️</div>
-          <h3 class="text-2xl font-bold text-yellow-400 mb-2">رصيد غير كافٍ</h3>
+          <h3 class="text-2xl font-bold text-yellow-400 mb-2">BALANCE එක ප්‍රමාණවත් නෑ</h3>
           <p class="text-gray-300 mb-4">
-            لفتح <strong class="text-green-400">هاك بوت برو</strong> تحتاج إلى إيداع نشط في 1xBet.
+            <strong class="text-green-400">RUWAN AI PREDICTOR</strong> එක unlock කරගන්න ඔයාගේ අලුත් 1xBet account එකේ active deposit එකක් තියෙන්න ඕනේ.
           </p>
           <div class="bg-black/50 rounded-xl p-4 mb-5">
-            <p class="text-sm text-gray-400">الحد الأدنى للإيداع المطلوب:</p>
-            <!-- تم التعديل هنا: 7 ← 10 -->
-            <p class="text-3xl font-bold text-green-400">7 دينار أردني</p>
-            <p class="text-xs text-gray-500">(أقل من 7 دولار أمريكي)</p>
+            <p class="text-sm text-gray-400">අවම Deposit එක:</p>
+            <p class="text-3xl font-bold text-green-400">LKR 1,000</p>
+            <p class="text-xs text-gray-400 mt-1">(FriMi / Genie / Bank Transfer හරහා ක්ෂණිකව)</p>
           </div>
 
           <a
-            href="https://reffpa.com/L?tag=d_5564480m_66029c__[]general[]_d200787_l278363_banner&site=5564480&ad=66029&r=registration"
+            href="https://reffpa.com/L?tag=d_6537469m_29091c_35&site=6537469&ad=29091&r=registration"
             target="_blank"
             id="depositButton"
             class="inline-block w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-black font-bold py-3 px-6 rounded-xl transition text-lg pulse"
           >
-            💰 إيداع في 1xBet
+            💰 1XBET DEPOSIT කරන්න
           </a>
 
-          <div class="mt-5 bg-gray-900 rounded-xl p-3">
-            <p class="text-sm text-gray-300">🎁 الرمز الترويجي النشط:</p>
-            <p class="text-2xl font-mono font-bold text-green-400 tracking-wider">JOWIN333</p>
-            <p class="text-xs text-gray-500 mt-1">استخدم هذا الرمز عند الإيداع → <span class="text-yellow-400">+100% مكافأة</span></p>
+          <div class="mt-5 bg-gray-900/90 border border-green-500/40 rounded-xl p-3">
+            <p class="text-sm text-green-300 font-bold">✅ කිසිම Promo Code එකක් ඕන නෑ!</p>
+            <p class="text-xs text-gray-400 mt-1">ඉහත ලින්ක් එකෙන් අලුත් account එකක් (ID 192...) හදාගෙන deposit කළාම ඇති.</p>
           </div>
 
           <div class="mt-4 text-xs text-gray-500 border-t border-gray-700 pt-3">
-            ⏳ العرض صالح لمدة <span id="countdownTimer">47:59</span> للمستخدمين الموثقين
+            ⏳ Verify වෙච්ච users ලට මේ access එක තව <span id="countdownTimer">47:59</span> ක් වලංගුයි
           </div>
         </div>
       </div>
 
-      <!-- ====== قسم آخر الفائزين ====== -->
+      <!-- ========== RECENT WINNERS SECTION ========== -->
       <section class="mt-16 winners-premium">
         <div class="text-center mb-6 relative z-10">
-          <span class="text-yellow-300 text-sm bg-black/60 px-4 py-1 rounded-full border border-yellow-500">🔥 تحديث مباشر</span>
-          <h3 class="text-3xl md:text-4xl font-extrabold mt-2 bg-gradient-to-r from-yellow-400 to-amber-500 bg-clip-text text-transparent">آخر الفائزين باستخدام هاك بوت برو</h3>
-          <p class="retiros-text mt-2">✅ عمليات سحب موثقة في الوقت الفعلي</p>
+          <span class="text-yellow-300 text-sm bg-black/60 px-4 py-1 rounded-full border border-yellow-500">🔥 LIVE UPDATES — SRI LANKA</span>
+          <h3 class="text-3xl md:text-4xl font-extrabold mt-2 bg-gradient-to-r from-yellow-400 to-amber-500 bg-clip-text text-transparent">RUWAN AI එක්ක දිනපු අලුත්ම අය</h3>
+          <p class="retiros-text mt-2">✅ FriMi &amp; Genie හරහා තහවුරු කළ withdrawals</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
           <div class="winner-item">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="winner-id">👤 ****<span id="winner1" class="font-bold text-yellow-300">5521</span></span>
-              <span class="winner-name">أحمد المصري</span>
+              <span class="winner-id">👤 ID: 192****<span id="winner1" class="font-bold text-yellow-300">4518</span></span>
             </div>
             <div class="winner-amount">
-              💰 <span id="amount1">430</span> دينار
+              💰 <span id="amount1">34,500</span> LKR
             </div>
             <div class="winner-time">
-              🕒 منذ 3 دقائق
+              🕒 විනාඩි 3 කට කලින්
             </div>
           </div>
           <div class="winner-item">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="winner-id">👤 ****<span id="winner2" class="font-bold text-yellow-300">4518</span></span>
-              <span class="winner-name">محمد الحسين</span>
+            <div class="flex items-center gap-2">
+              <span class="winner-id">👤 ID: 192****<span id="winner2" class="font-bold text-yellow-300">9912</span></span>
             </div>
             <div class="winner-amount">
-              💰 <span id="amount2">520</span> دينار
+              💰 <span id="amount2">28,000</span> LKR
             </div>
             <div class="winner-time">
-              🕒 منذ 7 دقائق
+              🕒 විනාඩි 7 කට කලින්
             </div>
           </div>
           <div class="winner-item">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="winner-id">👤 ****<span id="winner3" class="font-bold text-yellow-300">9476</span></span>
-              <span class="winner-name">سارة العلي</span>
+            <div class="flex items-center gap-2">
+              <span class="winner-id">👤 ID: 192****<span id="winner3" class="font-bold text-yellow-300">3099</span></span>
             </div>
             <div class="winner-amount">
-              💰 <span id="amount3">680</span> دينار
+              💰 <span id="amount3">42,800</span> LKR
             </div>
             <div class="winner-time">
-              🕒 منذ 12 دقيقة
+              🕒 විනාඩි 12 කට කලින්
             </div>
           </div>
           <div class="winner-item">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="winner-id">👤 ****<span id="winner4" class="font-bold text-yellow-300">4412</span></span>
-              <span class="winner-name">ليلى حسن</span>
+            <div class="flex items-center gap-2">
+              <span class="winner-id">👤 ID: 192****<span id="winner4" class="font-bold text-yellow-300">1187</span></span>
             </div>
             <div class="winner-amount">
-              💰 <span id="amount4">750</span> دينار
+              💰 <span id="amount4">56,200</span> LKR
             </div>
             <div class="winner-time">
-              🕒 منذ 22 دقيقة
+              🕒 විනාඩි 22 කට කලින්
             </div>
           </div>
         </div>
         <div class="text-center mt-6">
-          <span class="winners-verified">⚡ فائزون موثقون بواسطة نظام هاك بوت | الذكاء الاصطناعي نشط 24/7</span>
+          <span class="winners-verified">⚡ RUWAN System එකෙන් verify කරන ලදි | AI Active 24/7</span>
         </div>
-        <p class="text-center text-yellow-500/60 text-xs mt-3">
-          🇯🇴 متوسط الأرباح اليومية للمستخدمين الأردنيين: 350-750 دينار أردني
-        </p>
       </section>
 
       <div class="section-divider"></div>
 
-      <!-- ====== قسم أوضاع الاختراق النشطة ====== -->
+      <!-- ========== ACTIVE GAME MODES SECTION ========== -->
       <section class="mt-8 mb-8">
-        <h3 class="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400 bg-clip-text text-transparent">🎮 أوضاع الاختراق النشطة 🔥</h3>
+        <h3 class="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400 bg-clip-text text-transparent">🎮 Active Prediction Modes 🔥</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- الطائرة -->
+          <!-- AVIATOR -->
           <div class="game-mode-card rounded-2xl p-6 text-center transition-all duration-300">
             <div class="text-6xl mb-3 emoji-big animate-bounce">✈️💥</div>
-            <h4 class="text-2xl font-black" style="background: linear-gradient(135deg, #a5f3ff, #00e0ff, #2dd4bf); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 15px rgba(0,224,255,0.6);">الطائرة</h4>
-            <p class="text-gray-200 text-sm font-medium mt-2">كشف الانهيار مع <span class="text-pink-400 font-bold">30 ثانية من التقدم</span></p>
+            <h4 class="text-2xl font-black" style="background: linear-gradient(135deg, #a5f3ff, #00e0ff, #2dd4bf); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 15px rgba(0,224,255,0.6);">Aviator</h4>
+            <p class="text-gray-200 text-sm font-medium mt-2">Crash වෙන්න <span class="text-pink-400 font-bold">30s කලින්</span> exact cash-out signal එක</p>
             <div class="mt-4">
-              <span class="precision-badge">🔮 الدقة: 98.2%</span>
+              <span class="precision-badge">🔮 නිරවද්‍යතාවය: 98.2%</span>
             </div>
           </div>
-          <!-- الألغام -->
+          <!-- MINES -->
           <div class="game-mode-card rounded-2xl p-6 text-center transition-all duration-300">
             <div class="text-6xl mb-3 emoji-big animate-pulse">💣💎</div>
-            <h4 class="text-2xl font-black text-purple-300">الألغام</h4>
-            <p class="text-gray-200 text-sm font-medium mt-2">مسح الحقول الخالية من الألغام + الأنماط</p>
-            <div class="mt-4 bg-black/50 rounded-full p-1 text-xs text-purple-200">🎯 دقة 96.5%</div>
+            <h4 class="text-2xl font-black text-purple-300">Mines</h4>
+            <p class="text-gray-200 text-sm font-medium mt-2">Safe stars සහ patterns කලින්ම scan කිරීම</p>
+            <div class="mt-4 bg-black/50 rounded-full p-1 text-xs text-purple-200">🎯 නිරවද්‍යතාවය: 96.5%</div>
           </div>
-          <!-- ركلات الجزاء -->
+          <!-- PENALTY -->
           <div class="game-mode-card rounded-2xl p-6 text-center transition-all duration-300">
             <div class="text-6xl mb-3 emoji-big">⚽🧤</div>
-            <h4 class="text-2xl font-black text-green-300">ركلات الجزاء</h4>
-            <p class="text-gray-200 text-sm font-medium mt-2">التنبؤ بالهدف أو الفشل بنسبة <span class="text-green-400">92%</span></p>
-            <div class="mt-4 bg-black/50 rounded-full p-1 text-xs text-green-300">📊 ذكاء اصطناعي متقدم في الوقت الفعلي</div>
+            <h4 class="text-2xl font-black text-green-300">Penalty</h4>
+            <p class="text-gray-200 text-sm font-medium mt-2">Goal / Miss predict කිරීම <span class="text-green-400">92%</span> ක නිරවද්‍යතාවයෙන්</p>
+            <div class="mt-4 bg-black/50 rounded-full p-1 text-xs text-green-300">📊 Real-time AI Analysis</div>
           </div>
         </div>
         <p class="text-center text-gray-400 text-sm mt-8 border-t border-gray-800 pt-4 italic">
-          ⚡ الأوضاع الثلاثة نشطة في آن واحد لأعضاء هاك بوت برو ⚡
+          ⚡ RUWAN PRO members ලට මේ modes 3 ම එකවර active වෙනවා ⚡
         </p>
       </section>
 
-      <!-- تذييل الصفحة -->
+      <!-- FOOTER -->
       <footer class="text-center text-gray-600 text-xs mt-16 pt-6 border-t border-gray-800">
-        <p>© 2026 هاك بوت برو — حصري للأردن</p>
-        <p class="mt-1">العب بمسؤولية. +18</p>
+        <p>© 2026 RUWAN AI PREDICTOR — ශ්‍රී ලංකාව සඳහාම වෙන්වූ 🇱🇰</p>
+        <p class="mt-1">වගකීමෙන් ක්‍රීඩා කරන්න. +18</p>
       </footer>
 
     </main>
   </div>
 
   <script>
-    // شاشة التحميل
+    // LOADING SCREEN
     setTimeout(() => {
       document.getElementById("loading").classList.add("hidden-screen");
       document.getElementById("mainContent").classList.remove("hidden-screen");
     }, 2000);
 
-    // عدد المستخدمين المتصلين
+    // ONLINE USERS COUNTER
     let online = 247;
     setInterval(() => {
       let change = Math.floor(Math.random() * 5) - 2;
@@ -591,22 +580,15 @@
       document.getElementById("onlineCount") && (document.getElementById("onlineCount").innerText = online);
     }, 8000);
 
-    // الفائزين الديناميكيين - مبالغ واقعية بالأردن (350-750 JOD)
+    // DYNAMIC WINNERS (Sri Lanka LKR)
     const winnersList = [
-      { id: "5521", amount: "430", name: "أحمد المصري" },
-      { id: "4518", amount: "520", name: "محمد الحسين" },
-      { id: "9476", amount: "680", name: "سارة العلي" },
-      { id: "4412", amount: "750", name: "ليلى حسن" },
-      { id: "3382", amount: "395", name: "يوسف الطراونة" },
-      { id: "7741", amount: "610", name: "نور الشوابكة" },
-      { id: "8893", amount: "540", name: "عمر السعيد" },
-      { id: "2217", amount: "710", name: "فاطمة الزغول" },
-      { id: "6654", amount: "480", name: "خالد الرشيد" },
-      { id: "3329", amount: "630", name: "ريم العبادي" },
-      { id: "9981", amount: "560", name: "طارق الحديد" },
-      { id: "1124", amount: "700", name: "هدى القيسي" }
+      { id: "4518", amount: "34,500" }, { id: "9912", amount: "28,000" },
+      { id: "3099", amount: "42,800" }, { id: "1187", amount: "19,500" },
+      { id: "4412", amount: "56,200" }, { id: "8283", amount: "24,000" },
+      { id: "3371", amount: "65,400" }, { id: "5640", amount: "38,900" },
+      { id: "7790", amount: "78,000" }, { id: "2033", amount: "49,500" },
+      { id: "5521", amount: "31,200" }, { id: "9476", amount: "92,000" }
     ];
-
     function updateWinners() {
       if (document.getElementById("winner1")) {
         let shuffled = [...winnersList];
@@ -614,23 +596,20 @@
           const j = Math.floor(Math.random() * (i + 1));
           [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
-        // نأخذ أول 4 فائزين
-        for (let i = 1; i <= 4; i++) {
-          const winner = shuffled[i - 1];
-          document.getElementById(`winner${i}`).innerText = winner.id;
-          document.getElementById(`amount${i}`).innerText = winner.amount;
-          // تحديث الأسماء إذا وجدت
-          const nameElements = document.querySelectorAll('.winner-name');
-          if (nameElements[i - 1]) {
-            nameElements[i - 1].innerText = winner.name;
-          }
-        }
+        document.getElementById("winner1").innerText = shuffled[0].id;
+        document.getElementById("amount1").innerText = shuffled[0].amount;
+        document.getElementById("winner2").innerText = shuffled[1].id;
+        document.getElementById("amount2").innerText = shuffled[1].amount;
+        document.getElementById("winner3").innerText = shuffled[2].id;
+        document.getElementById("amount3").innerText = shuffled[2].amount;
+        document.getElementById("winner4").innerText = shuffled[3].id;
+        document.getElementById("amount4").innerText = shuffled[3].amount;
       }
     }
     updateWinners();
     setInterval(updateWinners, 15000);
 
-    // مؤقت 48 ساعة
+    // 48-HOUR COUNTDOWN TIMER
     let timeLeft = 48 * 60 * 60;
     function updateTimer() {
       if (document.getElementById("countdownTimer")) {
@@ -645,7 +624,7 @@
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    // ربط الحساب
+    // CONNECT ACCOUNT LOGIC
     const connectBtn = document.getElementById("connectButton");
     const userIdInput = document.getElementById("userId");
     const connectSuccessDiv = document.getElementById("connectionSuccess");
@@ -661,7 +640,7 @@
     connectBtn.addEventListener("click", () => {
       const userId = userIdInput.value.trim();
       if (userId.length >= 4) {
-        connectBtn.innerText = "⏳ جاري الربط...";
+        connectBtn.innerText = "⏳ CONNECT වෙමින් පවතී...";
         setTimeout(() => {
           connectBtn.classList.add("hidden");
           userIdInput.classList.add("hidden");
@@ -669,7 +648,7 @@
           connectSuccessDiv.classList.remove("hidden");
         }, 1200);
       } else {
-        alert("الرجاء إدخال معرف صالح لـ 1xBet (4 أرقام على الأقل)");
+        alert("කරුණාකර නිවැරදි 1xBet ID එකක් ඇතුළත් කරන්න (අවම ඉලක්කම් 4ක්)");
       }
     });
 
